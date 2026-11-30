@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="aurora_bg_amoled">#05070B</color>
+    <color name="aurora_surface_card">#14FFFFFF</color>
+    <color name="aurora_surface_card_stroke">#26FFFFFF</color>
+    <color name="aurora_accent_mint">#5CF2D6</color>
+    <color name="aurora_accent_lavender">#B794F6</color>
+    <color name="aurora_accent_pearl">#EAF8FF</color>
+    <color name="aurora_text_primary">#F2F7FF</color>
+    <color name="aurora_text_secondary">#A8B8CC</color>
+    <color name="aurora_danger_bg">#38FF5A6E</color>
+    <color name="aurora_danger_stroke">#80FF6B7D</color>
+    <color name="aurora_danger_text">#FFD6DC</color>
+    <color name="aurora_nav_bg">#0C1018</color>
+</resources>

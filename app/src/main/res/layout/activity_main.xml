@@ -1,0 +1,640 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/aurora_bg_amoled">
+
+    <!-- Top Header & Live Preview Card (Same Rendering Engine as Real Overlay) -->
+    <LinearLayout
+        android:id="@+id/previewHeaderContainer"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="16dp"
+        android:paddingTop="14dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="8dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="AURORA Motion"
+            android:textColor="@color/aurora_text_primary"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvPreviewBadge"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="โหมดทดลองภาพ (Preview — ใช้ Engine เดียวกับ Overlay)"
+            android:textColor="@color/aurora_accent_mint"
+            android:textSize="12sp" />
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="176dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_glass_card">
+
+            <com.auroramotion.app.engine.AuroraCanvasView
+                android:id="@+id/auroraPreviewView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom|center_horizontal"
+                android:layout_marginBottom="8dp"
+                android:text="แตะบนพื้นที่นี้เพื่อทดลอง Touch Ripple (เฉพาะในแอป)"
+                android:textColor="@color/aurora_text_secondary"
+                android:textSize="11sp" />
+        </FrameLayout>
+
+        <!-- Explicit Preview Test Selector (Clearly separated from real events) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnPreviewEdge"
+                android:layout_width="0dp"
+                android:layout_height="36dp"
+                android:layout_marginEnd="4dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_pill_button"
+                android:padding="0dp"
+                android:text="ทดลอง Edge"
+                android:textAllCaps="false"
+                android:textColor="@color/aurora_text_primary"
+                android:textSize="11sp" />
+
+            <Button
+                android:id="@+id/btnPreviewOrb"
+                android:layout_width="0dp"
+                android:layout_height="36dp"
+                android:layout_marginEnd="4dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_pill_button"
+                android:padding="0dp"
+                android:text="ทดลอง Orb"
+                android:textAllCaps="false"
+                android:textColor="@color/aurora_text_primary"
+                android:textSize="11sp" />
+
+            <Button
+                android:id="@+id/btnPreviewCapsule"
+                android:layout_width="0dp"
+                android:layout_height="36dp"
+                android:layout_marginEnd="4dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_pill_button"
+                android:padding="0dp"
+                android:text="ทดลอง Capsule"
+                android:textAllCaps="false"
+                android:textColor="@color/aurora_text_primary"
+                android:textSize="11sp" />
+
+            <Button
+                android:id="@+id/btnPreviewCharging"
+                android:layout_width="0dp"
+                android:layout_height="36dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_pill_button"
+                android:padding="0dp"
+                android:text="ทดลอง Charge"
+                android:textAllCaps="false"
+                android:textColor="@color/aurora_text_primary"
+                android:textSize="11sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Scrollable Tab Content Area -->
+    <ScrollView
+        android:id="@+id/scrollContent"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="16dp"
+        app:layout_constraintBottom_toTopOf="@id/bottomNav"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/previewHeaderContainer">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <!-- ================= TAB 1: HOME ================= -->
+            <LinearLayout
+                android:id="@+id/tabHome"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="visible">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_glass_card_accent"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/switchMaster"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="เปิดใช้งาน AURORA Motion (Master Enable)"
+                        android:textColor="@color/aurora_text_primary"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvLiveStatus"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="สถานะเหตุการณ์จริง: พร้อมทำงาน (Idle — 0 FPS)"
+                        android:textColor="@color/aurora_text_secondary"
+                        android:textSize="12sp" />
+
+                    <Button
+                        android:id="@+id/btnEmergencyStop"
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp"
+                        android:layout_marginTop="12dp"
+                        android:background="@drawable/bg_emergency_button"
+                        android:text="Emergency Disable All Effects (หยุดทั้งหมดทันที)"
+                        android:textAllCaps="false"
+                        android:textColor="@color/aurora_danger_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <!-- Real Overlay Triggers & Timer -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_glass_card"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="เรียกใช้งานบน Overlay จริง (ชั่วคราวแล้วถอดออก)"
+                        android:textColor="@color/aurora_text_primary"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="Fluid Aurora Orb เป็นเอฟเฟกต์ภาพเท่านั้น ไม่มีผู้ช่วย AI หรือระบบฟังเสียง"
+                        android:textColor="@color/aurora_text_secondary"
+                        android:textSize="12sp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:orientation="horizontal">
+
+                        <Button
+                            android:id="@+id/btnTestRealOverlayEdge"
+                            android:layout_width="0dp"
+                            android:layout_height="40dp"
+                            android:layout_marginEnd="6dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_pill_button"
+                            android:text="เรียก Edge Mist"
+                            android:textAllCaps="false"
+                            android:textColor="@color/aurora_text_primary"
+                            android:textSize="12sp" />
+
+                        <Button
+                            android:id="@+id/btnTestRealOverlayOrb"
+                            android:layout_width="0dp"
+                            android:layout_height="40dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_pill_button"
+                            android:text="เรียก Fluid Orb"
+                            android:textAllCaps="false"
+                            android:textColor="@color/aurora_text_primary"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <Button
+                        android:id="@+id/btnStartTimer10s"
+                        android:layout_width="match_parent"
+                        android:layout_height="40dp"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/bg_pill_button"
+                        android:text="เริ่ม AURORA Timer 10 วินาที (Dynamic Capsule)"
+                        android:textAllCaps="false"
+                        android:textColor="@color/aurora_accent_mint"
+                        android:textSize="12sp" />
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/switchMonitorService"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:text="โหมดเฝ้ารอ Charging &amp; Screen-Off (Foreground Service)"
+                        android:textColor="@color/aurora_text_primary"
+                        android:textSize="13sp" />
+                </LinearLayout>
+
+                <!-- Permissions & Runtime Capability Check -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_glass_card"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <TextView
+                        android:id="@+id/tvCapabilityReport"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:lineSpacingExtra="3dp"
+                        android:text="กำลังตรวจสอบความสามารถเครื่อง..."
+                        android:textColor="@color/aurora_text_secondary"
+                        android:textSize="12sp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:orientation="horizontal">
+
+                        <Button
+                            android:id="@+id/btnGrantOverlay"
+                            android:layout_width="0dp"
+                            android:layout_height="38dp"
+                            android:layout_marginEnd="6dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_pill_button"
+                            android:text="สิทธิ์ Overlay"
+                            android:textAllCaps="false"
+                            android:textColor="@color/aurora_text_primary"
+                            android:textSize="12sp" />
+
+                        <Button
+                            android:id="@+id/btnGrantNotifAccess"
+                            android:layout_width="0dp"
+                            android:layout_height="38dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_pill_button"
+                            android:text="สิทธิ์แจ้งเตือน"
+                            android:textAllCaps="false"
+                            android:textColor="@color/aurora_text_primary"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <Button
+                        android:id="@+id/btnFuntouchGuide"
+                        android:layout_width="match_parent"
+                        android:layout_height="38dp"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/bg_pill_button"
+                        android:text="คู่มือสิทธิ์ &amp; ข้อจำกัด Funtouch OS / Vivo"
+                        android:textAllCaps="false"
+                        android:textColor="@color/aurora_accent_lavender"
+                        android:textSize="12sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ================= TAB 2: EFFECTS ================= -->
+            <LinearLayout
+                android:id="@+id/tabEffects"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_glass_card"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="รูปแบบ Aurora Edge Mist"
+                        android:textColor="@color/aurora_text_primary"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <RadioGroup
+                        android:id="@+id/rgEdgeStyle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp">
+
+                        <RadioButton android:id="@+id/rbStyleFlow" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Aurora Flow (ไหลนุ่มต่อเนื่อง)" android:textColor="@color/aurora_text_primary" />
+                        <RadioButton android:id="@+id/rbStyleBreathing" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Soft Breathing (หายใจเบาบาง)" android:textColor="@color/aurora_text_primary" />
+                        <RadioButton android:id="@+id/rbStyleWave" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Moving Light Wave (คลื่นแสงเป็นช่วง)" android:textColor="@color/aurora_text_primary" />
+                        <RadioButton android:id="@+id/rbStyleRibbon" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Iridescent Ribbon (ริบบิ้นเหลือบสี)" android:textColor="@color/aurora_text_primary" />
+                        <RadioButton android:id="@+id/rbStyleNeon" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Minimal Neon (เส้นแสงมินิมอล)" android:textColor="@color/aurora_text_primary" />
+                    </RadioGroup>
+
+                    <TextView android:id="@+id/tvThicknessVal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="ความหนาแกนแสง: 1.6 dp" android:textColor="@color/aurora_text_secondary" android:textSize="12sp" />
+                    <SeekBar android:id="@+id/seekThickness" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="100" />
+
+                    <TextView android:id="@+id/tvCornerVal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="ความโค้งมุมจอ: 28 dp" android:textColor="@color/aurora_text_secondary" android:textSize="12sp" />
+                    <SeekBar android:id="@+id/seekCornerRadius" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="52" />
+
+                    <TextView android:id="@+id/tvOffsetVal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="ระยะขยับขอบ (รองรับ Cutout/เคส): 0 dp" android:textColor="@color/aurora_text_secondary" android:textSize="12sp" />
+                    <SeekBar android:id="@+id/seekEdgeOffset" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="16" />
+                </LinearLayout>
+
+                <!-- Notification & Charging & Touch Opt-ins -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_glass_card"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Notification Glow &amp; Capsule (Opt-in)"
+                        android:textColor="@color/aurora_text_primary"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/switchNotifEffects"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="เปิดเอฟเฟกต์แจ้งเตือน (เฉพาะแอปที่เลือก)"
+                        android:textColor="@color/aurora_text_primary" />
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/switchNotifCapsule"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="แสดงเป็น Capsule (ไอคอน + ชื่อแอป ไม่อ่านเนื้อหา)"
+                        android:textColor="@color/aurora_text_primary" />
+
+                    <TextView
+                        android:id="@+id/tvSelectedAppCount"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="แอปที่อนุญาต (Opt-in): 0 แอป"
+                        android:textColor="@color/aurora_accent_mint"
+                        android:textSize="12sp" />
+
+                    <Button
+                        android:id="@+id/btnSelectNotifApps"
+                        android:layout_width="match_parent"
+                        android:layout_height="40dp"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/bg_pill_button"
+                        android:text="เลือกแอปและตั้งสีเฉพาะแอป"
+                        android:textAllCaps="false"
+                        android:textColor="@color/aurora_text_primary"
+                        android:textSize="13sp" />
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/switchChargingBloom"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="Charging Bloom (~3 วิ เมื่อเสียบชาร์จขณะจอเปิด)"
+                        android:textColor="@color/aurora_text_primary" />
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/switchTouchFeedback"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Touch Ripple ภายในแอป AURORA (ไม่ดักการแตะแอปอื่น)"
+                        android:textColor="@color/aurora_text_primary" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ================= TAB 3: COLORS ================= -->
+            <LinearLayout
+                android:id="@+id/tabColors"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_glass_card"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Custom Gradient Editor (3 โทนสี)"
+                        android:textColor="@color/aurora_text_primary"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/switchCustomGradient"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="ใช้สี Gradient ที่ปรับแต่งเอง"
+                        android:textColor="@color/aurora_text_primary" />
+
+                    <View
+                        android:id="@+id/viewCustomPreviewBar"
+                        android:layout_width="match_parent"
+                        android:layout_height="22dp"
+                        android:layout_marginTop="6dp"
+                        android:layout_marginBottom="8dp" />
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="โทนสีที่ 1 (Hue)" android:textColor="@color/aurora_text_secondary" android:textSize="12sp" />
+                    <SeekBar android:id="@+id/seekHue1" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="360" android:progress="168" />
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="โทนสีที่ 2 (Hue)" android:textColor="@color/aurora_text_secondary" android:textSize="12sp" />
+                    <SeekBar android:id="@+id/seekHue2" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="360" android:progress="262" />
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="โทนสีที่ 3 (Highlight)" android:textColor="@color/aurora_text_secondary" android:textSize="12sp" />
+                    <SeekBar android:id="@+id/seekHue3" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="360" android:progress="200" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_glass_card"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:text="Color Presets (11 ชุดสี)"
+                        android:textColor="@color/aurora_text_primary"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rvPresets"
+                        android:layout_width="match_parent"
+                        android:layout_height="340dp"
+                        android:nestedScrollingEnabled="true" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ================= TAB 4: PERFORMANCE ================= -->
+            <LinearLayout
+                android:id="@+id/tabPerformance"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_glass_card"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Performance Mode"
+                        android:textColor="@color/aurora_text_primary"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvPerfBudgetSummary"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="งบประมาณปัจจุบัน: 30 FPS"
+                        android:textColor="@color/aurora_accent_mint"
+                        android:textSize="12sp" />
+
+                    <RadioGroup
+                        android:id="@+id/rgPerfMode"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp">
+
+                        <RadioButton android:id="@+id/rbPerfUltraLight" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Ultra Light (~20 FPS • 0 อนุภาค • เบาสุด)" android:textColor="@color/aurora_text_primary" />
+                        <RadioButton android:id="@+id/rbPerfBalanced" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Balanced (30 FPS • สูงสุด 12 อนุภาค • ค่าเริ่มต้น)" android:textColor="@color/aurora_text_primary" />
+                        <RadioButton android:id="@+id/rbPerfSmooth" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Smooth (สูงสุด 60 FPS • สูงสุด 24 อนุภาค)" android:textColor="@color/aurora_text_primary" />
+                        <RadioButton android:id="@+id/rbPerfAdaptive" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Adaptive (ปรับลดอัตโนมัติตามแบต/ความร้อน)" android:textColor="@color/aurora_text_primary" />
+                    </RadioGroup>
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/switchReduceMotion"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="Reduce Motion (แสงคงที่ Fade สั้น ไม่มี Particle)"
+                        android:textColor="@color/aurora_text_primary" />
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/switchAgsl"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="ใช้ AGSL RuntimeShader (เฉพาะ Android 13+)"
+                        android:textColor="@color/aurora_text_primary" />
+                </LinearLayout>
+
+                <!-- Glow & Particle Tuning -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_glass_card"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="การปรับแต่งแสงและจังหวะ" android:textColor="@color/aurora_text_primary" android:textSize="15sp" android:textStyle="bold" />
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="ความฟุ้งของแสง (Glow Softness)" android:textColor="@color/aurora_text_secondary" android:textSize="12sp" />
+                    <SeekBar android:id="@+id/seekSoftness" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="100" />
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="ความเข้ม/ความสว่างแสง (Glow Intensity)" android:textColor="@color/aurora_text_secondary" android:textSize="12sp" />
+                    <SeekBar android:id="@+id/seekIntensity" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="100" />
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="ความเร็วการเคลื่อนไหว (Speed)" android:textColor="@color/aurora_text_secondary" android:textSize="12sp" />
+                    <SeekBar android:id="@+id/seekSpeed" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="100" />
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="ระยะเวลาต่อเหตุการณ์ (Duration 1.5–5.0 วิ)" android:textColor="@color/aurora_text_secondary" android:textSize="12sp" />
+                    <SeekBar android:id="@+id/seekDuration" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="100" />
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/switchParticles"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="เปิดละอองแสง (Particles — ปิดแยกจาก Glow ได้)"
+                        android:textColor="@color/aurora_text_primary" />
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ปริมาณละอองแสง (Particle Amount)" android:textColor="@color/aurora_text_secondary" android:textSize="12sp" />
+                    <SeekBar android:id="@+id/seekParticleAmount" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="100" />
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ขนาดละออง (Particle Size)" android:textColor="@color/aurora_text_secondary" android:textSize="12sp" />
+                    <SeekBar android:id="@+id/seekParticleSize" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="100" />
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ความเร็วการลอย (Drift Speed)" android:textColor="@color/aurora_text_secondary" android:textSize="12sp" />
+                    <SeekBar android:id="@+id/seekParticleDrift" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="100" />
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ความยาวหางแสง (Trail Length)" android:textColor="@color/aurora_text_secondary" android:textSize="12sp" />
+                    <SeekBar android:id="@+id/seekParticleTrail" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="100" />
+
+                    <Button
+                        android:id="@+id/btnResetDefaults"
+                        android:layout_width="match_parent"
+                        android:layout_height="42dp"
+                        android:layout_marginTop="14dp"
+                        android:background="@drawable/bg_pill_button"
+                        android:text="Reset to Defaults (คืนค่าตั้งต้นทั้งหมด)"
+                        android:textAllCaps="false"
+                        android:textColor="@color/aurora_text_primary"
+                        android:textSize="13sp" />
+                </LinearLayout>
+            </LinearLayout>
+        </FrameLayout>
+    </ScrollView>
+
+    <!-- Bottom 4-Tab Navigation -->
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNav"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@color/aurora_nav_bg"
+        app:itemIconTint="@color/aurora_accent_mint"
+        app:itemTextColor="@color/aurora_text_primary"
+        app:labelVisibilityMode="labeled"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:menu="@menu/bottom_nav_menu" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

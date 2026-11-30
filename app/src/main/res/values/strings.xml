@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AURORA Motion</string>
+    <string name="notification_listener_label">AURORA Motion Notification Glow</string>
+    <string name="tile_orb_label">Fluid Aurora Orb</string>
+    <string name="shortcut_orb_short">Aurora Orb</string>
+    <string name="shortcut_orb_long">แสดง Fluid Aurora Orb (Visual Effect)</string>
+    <string name="monitor_channel_name">สถานะเฝ้ารอเหตุการณ์ AURORA</string>
+    <string name="monitor_channel_desc">แสดงเฉพาะเมื่อผู้ใช้เปิดโหมดเฝ้ารอ Charging Bloom และตัวตัดเอฟเฟกต์เมื่อหน้าจอดับ</string>
+    <string name="monitor_notif_title">AURORA Motion กำลังรอเหตุการณ์</string>
+    <string name="monitor_notif_text">Idle 0 FPS • แสดงแสงเฉพาะตอนเกิดเหตุการณ์</string>
+    <string name="action_stop_now">หยุดทันที</string>
+    <string name="emergency_stop_done">Emergency Stop: หยุดเอฟเฟกต์และถอด Overlay ทั้งหมดแล้ว</string>
+    <string name="reset_defaults_done">รีเซ็ตค่าทั้งหมดเป็นค่าเริ่มต้นแล้ว</string>
+    <string name="overlay_permission_needed_short">กรุณาอนุญาตสิทธิ์แสดงทับแอปอื่นใน AURORA Motion</string>
+    <string name="notif_perm_denied_msg">ไม่ได้รับสิทธิ์แจ้งเตือนสถานะ (POST_NOTIFICATIONS) จึงยังไม่เริ่มโหมด Monitor</string>
+    <string name="monitor_started_msg">เริ่มโหมดเฝ้ารอเหตุการณ์แล้ว (กดหยุดได้จากแถบแจ้งเตือนหรือ Emergency Stop)</string>
+</resources>
